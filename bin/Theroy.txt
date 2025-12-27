@@ -1,0 +1,52 @@
+
+ Statement : Used for running static SQL queries at runtime. The SQL string is
+ compiled by the database every time it is executed.
+ 
+ Best for: One-time queries where no user input is involved.
+ 
+ Risk: Highly vulnerable to SQL Injection because it uses string
+ concatenation.
+ 
+
+ PreparedStatement: The SQL query is pre-compiled by the database. You use
+ placeholders (?) to pass parameters later.
+  
+ Best for: Queries executed multiple times with different values.
+  
+ Security: This is the industry standard for security because it automatically
+ escapes input, preventing SQL Injection.
+ 
+
+
+ Class.forName("com.mysql.cj.jdbc.Driver");
+
+ Class is an global Java Class and forName is one of the static method
+ by the class String input provided is an package com.mysql.cj.jdbc
+ an package who has developed CJ:connector jar file for jdbc connectivity
+ and we are using its Driver class
+
+
+ Connection con =DriverManager("jdbc:mysql://localhost:3306/database_name",
+ "Mysql_userName[root]","Mysql_password");
+ 
+ Connection con The Interface: Connection is an interface in the java.sql
+ package and con is the reference variable act as bridge between java code and
+ the mysql.
+ 
+ 2.DriverManager.getConnection() The Manager: DriverManager is a factory
+ class that manages a set of JDBC drivers.
+
+ The Method: The getConnection() method searches through the available drivers
+ to find one that can connect to the database specified in the URL.
+
+ 3. The Connection URL "jdbc:mysql://localhost:3306/client"
+  
+ This string tells the program where to find the database. It follows a
+ specific format:
+  
+ jdbc:mysql://: The protocol. It tells Java to use the JDBC driver
+ specifically for MySQL.
+  
+ localhost: The address of the server. localhost means the database is running
+ on the same computer as your Java code. :3306: The port number. 3306 is the
+ default port for MySQL.
